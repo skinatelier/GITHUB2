@@ -1070,3 +1070,9 @@ html:not(.js) .band-linie{width:120px}
 .sp-tabelle tr.sp-var td:first-child{padding-left:18px}
 .sp-tabelle tr.sp-text td{text-align:left !important}
 .sp-tabelle tr.sp-text td::before{content:none !important}
+/* V30: Sprachwahl am Desktop oben rechts */
+.kopf-sprachen{display:none}
+@media (min-width:1180px){.kopf-sprachen{display:inline-flex;margin-right:6px}}
+@media (min-width:1180px) and (max-width:1299px){.kopf-ort{display:none !important}}
+.kopf-pill{white-space:nowrap}
+@media (min-width:1180px){.site-header .brand{min-width:140px}.site-header .logo-kopf{width:140px;max-width:none}}
