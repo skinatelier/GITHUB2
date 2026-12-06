@@ -288,7 +288,7 @@ document.querySelectorAll('[data-einwilligung-zuruecksetzen]').forEach(a => a.ad
     setTimeout(los, 380);
     setTimeout(() => { h.classList.remove('vorhang-an', 'vorhang-raus'); vorhang.remove(); }, 1250);
   };
-  const timer = setTimeout(raus, 2500);
+  const timer = setTimeout(raus, 1600);
   const abkuerzen = () => { clearTimeout(timer); raus(); };
   vorhang.addEventListener('click', abkuerzen);
   ['keydown', 'wheel', 'touchstart'].forEach(t => addEventListener(t, abkuerzen, { once: true, passive: true }));
