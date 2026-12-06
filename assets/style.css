@@ -901,7 +901,7 @@ html:not(.js) .band-linie{width:120px}
 .site-footer .label{color:#e6cf8f}
 .site-footer a{color:#f3ebe2}
 .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1.1fr}
-.logo-fuss{width:200px;filter:brightness(0) invert(1) sepia(.35) saturate(1.4);opacity:.92}
+.logo-fuss{width:200px}
 .footer-line{color:rgba(243,235,226,.7)}
 .fuss-liste{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .fuss-social{display:flex;gap:10px}
