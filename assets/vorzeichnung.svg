@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 70 450 130" fill="none">
+  <!-- Seitenkopf: Brauenform wird erst vorgezeichnet, dann weich gepudert (Konzept „Erst vorzeichnen, dann pudern“) -->
+  <defs>
+    <linearGradient id="puder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9a24a" stop-opacity=".05"/>
+      <stop offset=".45" stop-color="#b8913f" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#9c7a2c" stop-opacity=".38"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .linie{stroke:#b8913f;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:zeichnen 2.2s .3s cubic-bezier(.65,0,.35,1) forwards}
+    .puder{fill:url(#puder);opacity:0;animation:pudern 1.6s 2.1s ease forwards}
+    @keyframes zeichnen{to{stroke-dashoffset:0}}
+    @keyframes pudern{to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.linie{animation:none;stroke-dashoffset:0}.puder{animation:none;opacity:1}}
+  </style>
+  <path class="puder" d="M60,172 C58,150 70,138 95,134 C170,122 260,98 330,92 C380,88 430,112 472,150 C440,134 395,122 340,124 C260,130 170,152 100,172 C85,177 66,180 60,172 Z"/>
+  <path class="linie" pathLength="1" d="M60,172 C58,150 70,138 95,134 C170,122 260,98 330,92 C380,88 430,112 472,150 C440,134 395,122 340,124 C260,130 170,152 100,172 C85,177 66,180 60,172 Z"/>
+</svg>
