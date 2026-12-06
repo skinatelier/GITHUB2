@@ -947,3 +947,91 @@ html:not(.js) .band-linie{width:120px}
 .beh-derma{display:flex;align-items:center;gap:12px;margin:-4px 0 16px;font-size:13.5px;color:var(--grau)}
 .beh-derma img{width:120px;height:auto}
 @media (max-width:767px){.derma-grid{grid-template-columns:1fr}.derma-quelle{text-align:left}}
+
+/* ===== V23: nach Jury-Bewertung – Hover mit Bewegung, ruhigerer Kopf, kürzere Einblendung, Tastatur ===== */
+/* Verborgenes bleibt verborgen (geschlossenes Menü nicht mehr per Tab erreichbar) */
+[hidden]{display:none !important}
+.skip:focus{position:fixed;z-index:200}
+
+/* Knöpfe: Füllung läuft von links durch */
+.btn{--fuell:var(--ink);--fuell-text:#fbf6ef;background-image:linear-gradient(var(--fuell),var(--fuell));background-size:0 100%;background-repeat:no-repeat;background-position:0 0;
+  transition:background-size .4s var(--ease),color .3s var(--ease),border-color .3s,box-shadow .3s,transform .3s var(--ease)}
+.btn:hover{background-image:linear-gradient(var(--fuell),var(--fuell));background-size:100% 100%;color:var(--fuell-text);border-color:var(--fuell);transform:translateY(-2px);box-shadow:0 10px 24px rgba(120,90,60,.16)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn-primary{--fuell:var(--gold-text);--fuell-text:#fff}
+.btn-primary:hover{background-color:var(--ink);border-color:var(--gold-text);box-shadow:inset 0 0 0 3px var(--gold-text),inset 0 0 0 4px rgba(255,255,255,.45),0 10px 24px rgba(47,44,43,.2)}
+.btn-gold{--fuell:#fbf6ef;--fuell-text:var(--ink)}
+.btn-gold:hover{background-color:var(--gold)}
+.btn-hell{--fuell:var(--gold-hell);--fuell-text:var(--ink)}
+.btn-hell:hover{background-color:transparent}
+.btn-icon:hover svg{color:#fbf6ef}
+.kopf-pill{--fuell:var(--ink);background-image:linear-gradient(var(--fuell),var(--fuell));background-size:0 100%;background-repeat:no-repeat;transition:background-size .4s var(--ease),color .3s,border-color .3s}
+.kopf-pill:hover{background-color:rgba(255,255,255,.7);background-image:linear-gradient(var(--fuell),var(--fuell));background-size:100% 100%}
+@media (min-width:1180px){.kopf-pill{--fuell:var(--gold-text)}.kopf-pill:hover{background-color:transparent;border-color:var(--gold-text)}}
+
+/* Textlinks: Linie zeichnet sich nach, Pfeil rückt vor */
+.text-link{border-bottom:0;padding-bottom:4px;background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--gold),var(--gold));background-size:0 1.5px,100% 1px;background-position:0 100%,0 100%;background-repeat:no-repeat;
+  transition:background-size .35s var(--ease),gap .25s var(--ease),color .25s}
+.text-link:hover{background-size:100% 1.5px,100% 1px;color:var(--gold-text)}
+.text-link span[aria-hidden]{transition:transform .25s var(--ease)}
+.text-link:hover span[aria-hidden]{transform:translateX(3px)}
+
+/* Navigation: Goldlinie wächst aus der Mitte */
+@media (min-width:1180px){
+  .kopf-nav a{position:relative}
+  .kopf-nav a::after{content:"";position:absolute;left:0;right:0;bottom:-1.5px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .35s var(--ease)}
+  .kopf-nav a:hover::after{transform:scaleX(1)}
+  .kopf-nav a[aria-current="page"]::after{display:none}
+}
+.menue-liste > li > a{transition:color .2s,transform .3s var(--ease)}
+.menue-liste > li > a:hover{transform:translateX(6px)}
+
+/* Logo im Kopf */
+.brand .logo-kopf{transition:transform .5s var(--ease),opacity .3s}
+.brand:hover .logo-kopf{transform:scale(1.04)}
+
+/* Karten: deutlicher Lift, Icon füllt sich gold */
+.kat-karte:hover{transform:translateY(-6px)}
+.kat-bild .icon-rund,.karte-link .icon-rund{transition:background-color .3s,color .3s,border-color .3s,transform .4s var(--ease)}
+.kat-karte:hover .icon-rund,.karte-link:hover .icon-rund{background:var(--gold);border-color:var(--gold);color:#fff;transform:scale(1.06)}
+.kat-mehr span{display:inline-block;transition:transform .25s var(--ease)}
+.kat-karte:hover .kat-mehr span{transform:translateX(4px)}
+.beh-karte{transition:background-color .25s,box-shadow .25s,transform .3s var(--ease)}
+.beh-karte:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.13)}
+.wert{transition:transform .3s var(--ease),box-shadow .3s}
+.wert:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(120,90,60,.13)}
+.ways a,.option-karte{transition:background-color .2s,transform .3s var(--ease),border-color .2s}
+.ways a:hover,.option-karte:hover{transform:translateX(4px);border-color:var(--gold)}
+
+/* Alle Behandlungen: drei volle Spalten statt drei Karten im Viererraster */
+.beh-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.beh-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.beh-grid{grid-template-columns:1fr}}
+
+/* Kopfzeile bleibt über dunklen Abschnitten hell */
+.site-header{background:rgba(253,249,246,.97)}
+
+/* Fußzeile: größere Tippflächen, besser lesbare Zeile unten */
+.fuss-liste{gap:0}
+.fuss-liste a,.footer-bottom nav a{display:inline-block;padding:9px 0}
+.footer-bottom{color:rgba(243,235,226,.72)}
+@media (max-width:767px){.fuss-liste a,.footer-bottom nav a{padding:12px 0;min-height:44px}}
+
+/* Einstieg schneller: alles nach gut einer Sekunde da */
+.hero-los .hero-text > *,.hero-los .kacheln > *{transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.hero-los .hero-text > :nth-child(2){transition-delay:.08s}
+.hero-los .hero-text > :nth-child(3){transition-delay:.14s}
+.hero-los .hero-text > :nth-child(4){transition-delay:.2s}
+.hero-los .hero-text > :nth-child(5){transition-delay:.26s}
+.hero-los .hero-text > :nth-child(6){transition-delay:.32s}
+.hero-los .hero-text > :nth-child(7){transition-delay:.38s}
+.hero-los .hero-text > :nth-child(8){transition-delay:.44s}
+.hero-los .hero-text > :nth-child(9){transition-delay:.5s}
+.hero-los .kacheln > *{transition-delay:.3s}
+.hero-los .kacheln > :nth-child(2){transition-delay:.35s}
+.hero-los .kacheln > :nth-child(3){transition-delay:.4s}
+.hero-los .kacheln > :nth-child(4){transition-delay:.45s}
+.hero-los .hero-portrait .hero-rahmen{transition-duration:.8s}
+.hero-los .hero-bild::before{transition:opacity .6s .4s,transform .7s .4s var(--ease)}
+.js .reveal{transition-duration:.45s}
+.hero-los .hero-text > .actions{transition-delay:.12s}

@@ -14,7 +14,7 @@ if (menue && mb) {
   const setzen = auf => {
     mb.setAttribute('aria-expanded', auf);
     document.documentElement.classList.toggle('menue-offen', auf);
-    if (auf) { menue.hidden = false; schleier.hidden = false; requestAnimationFrame(() => menue.classList.add('offen')); menue.querySelector('.menue-zu').focus(); }
+    if (auf) { menue.hidden = false; schleier.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menue.classList.add('offen'))); menue.querySelector('.menue-zu').focus(); }
     else { menue.classList.remove('offen'); setTimeout(() => { if (!menue.classList.contains('offen')) { menue.hidden = true; schleier.hidden = true; } }, 350); mb.focus(); }
   };
   mb.addEventListener('click', () => setzen(true));
