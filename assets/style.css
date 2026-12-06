@@ -1035,3 +1035,38 @@ html:not(.js) .band-linie{width:120px}
 .hero-los .hero-bild::before{transition:opacity .6s .4s,transform .7s .4s var(--ease)}
 .js .reveal{transition-duration:.45s}
 .hero-los .hero-text > .actions{transition-delay:.12s}
+
+/* V26: Sprachen EN/PL, Sprachwahl, Seitenübergang */
+.sprachwahl{display:inline-flex;gap:10px;align-items:center;font:500 12px/1 var(--sans);letter-spacing:.16em}
+.sprachwahl a{color:inherit;text-decoration:none;opacity:.65;padding:6px 2px;transition:opacity .2s,color .2s}
+.sprachwahl a:hover,.sprachwahl a[aria-current]{opacity:1;color:var(--gold-text)}
+.site-footer .sprachwahl a:hover,.site-footer .sprachwahl a[aria-current]{color:#e6cf8f}
+.footer-bottom nav .sprachwahl{margin-left:12px}
+.menue-sprachen{margin:18px 0 0;color:#f3ebe2}
+.menue-sprachen a{opacity:.8}
+.sp-hero{padding:clamp(56px,9vw,110px) 0 clamp(48px,7vw,80px)}
+.sp-hero .glow{margin:0 0 14px}
+.sp-h1{margin:0}
+.sp-h1 em{display:block;font-size:.5em;margin-top:6px}
+.sp-hero .claim{margin-top:18px}
+.sp-kat{margin:36px 0 12px}
+.sp-tabelle td:nth-child(2),.sp-tabelle td:nth-child(3){white-space:nowrap}
+.sp-tabelle tr.sp-text td{color:var(--grau);font-size:.94em;padding-top:2px;padding-bottom:16px;white-space:normal}
+.sp-anfahrt{margin:16px 0 0;padding-left:18px}
+.sp-anfahrt li{margin:6px 0}
+.price-foot p{margin:6px 0}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:.22s ease both vt-aus}
+  ::view-transition-new(root){animation:.32s ease both vt-ein}
+  @keyframes vt-aus{to{opacity:0}}
+  @keyframes vt-ein{from{opacity:0;transform:translateY(8px)}}
+}
+/* Bis echte Fotos da sind: flachere Bildfläche der Kacheln (Jury: leere Fläche Startseite) */
+.kat-bild{aspect-ratio:16/7}
+.sp-tabelle tr.sp-text td{padding-top:22px;padding-bottom:6px;font-size:1em}
+.sp-tabelle tr.sp-text strong{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.sp-tabelle tr.sp-text span{font-size:.94em}
+.sp-tabelle tr.sp-var td:first-child{padding-left:18px}
+.sp-tabelle tr.sp-text td{text-align:left !important}
+.sp-tabelle tr.sp-text td::before{content:none !important}
