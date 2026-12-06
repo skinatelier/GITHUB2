@@ -341,7 +341,7 @@ document.querySelectorAll('[data-einwilligung-zuruecksetzen]').forEach(a => a.ad
       <div class="bu-karte-mehr" hidden>
         <p>${esc(l.text)}</p>
         ${l.varianten.length ? `<fieldset class="bu-varianten"><legend>Variante wählen</legend>${l.varianten.map((v, i) => `
-          <label class="bu-variante"><input type="radio" name="var-${l.id}" value="${i}"${i === 0 ? ' checked' : ''}><span>${esc(v.name)}</span><span class="muted">${v.min} Minuten</span><span>${esc(v.preis)}</span></label>`).join('')}</fieldset>` : ''}
+          <label class="bu-variante"><input type="radio" name="var-${l.id}" value="${i}"${i === 0 ? ' checked' : ''}><span>${esc(v.name)}</span><span class="muted">${v.anzeige || v.min} Minuten</span><span>${esc(v.preis)}</span></label>`).join('')}</fieldset>` : ''}
         <button class="bu-entfernen" type="button">Aus Auswahl entfernen</button>
       </div>
     </div>`).join('')).join('');
