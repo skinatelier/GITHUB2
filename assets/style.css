@@ -398,7 +398,7 @@ section{padding:var(--sec) 0}
   .nur-mobil-grid{display:grid !important;margin:4px 0 0;max-width:none}
   .atelier-grid .foto img{height:auto;aspect-ratio:3/4}
   .atelier-grid .foto-gross img{aspect-ratio:4/3}
-  .ways a > span:nth-child(2){display:none}
+  .ways a > .icon-rund + span{display:none}
 }
 @media (max-width:380px){
   .kacheln{grid-template-columns:repeat(2,1fr)}
