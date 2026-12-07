@@ -503,3 +503,30 @@ document.querySelectorAll('[data-einwilligung-zuruecksetzen]').forEach(a => a.ad
   if (kat && !vor) setTimeout(() => kat.scrollIntoView({ block: 'center' }), 100);
   aktualisieren();
 })();
+
+// Preis-Umschalter (preise-fragen.html): Gesicht / Powder Brows. Ohne Skript bleiben beide Listen sichtbar.
+(() => {
+  const tabs = [...document.querySelectorAll('.umschalter [role="tab"]')];
+  if (!tabs.length) return;
+  document.documentElement.classList.add('js-umschalter');
+  const zeige = (tab, fokus) => {
+    tabs.forEach((t) => {
+      const an = t === tab;
+      t.setAttribute('aria-selected', String(an));
+      t.tabIndex = an ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !an;
+    });
+    if (fokus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { zeige(t, false); history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', (e) => {
+      const r = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!r) return;
+      e.preventDefault();
+      zeige(tabs[(i + r + tabs.length) % tabs.length], true);
+    });
+  });
+  // #preise-pmu in der Adresse öffnet gleich Powder Brows
+  zeige(tabs.find((t) => '#' + t.getAttribute('aria-controls') === location.hash) || tabs[0], false);
+})();
