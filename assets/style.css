@@ -1142,3 +1142,51 @@ main p a:not([class]):hover,main li a:not([class]):hover{color:var(--gold-text);
 .insta-themen ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .insta-themen li{font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);border:1px solid var(--linie);border-radius:999px;padding:9px 14px;background:#fff}
 .social-karte:has([class*="einb"]) .insta-themen{display:none}
+
+/* ===== V33: alles Dunkle hell (Wunsch von Malina, 07.12.2026): Puder-Rosé statt Anthrazit, Hauptknöpfe gold ===== */
+:root{--puder:#f4e8e2;--puder-tief:#efe0d8}
+.dunkel,.abschluss{background:radial-gradient(circle at 15% 20%,rgba(233,211,204,.8),transparent 55%),radial-gradient(circle at 85% 90%,rgba(230,207,143,.35),transparent 55%),var(--puder) !important;color:var(--ink) !important;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.dunkel::before,.abschluss::before{display:none}
+.dunkel h2,.abschluss h2{color:var(--ink) !important}
+.dunkel h2 em,.abschluss h2 em,.dunkel .label,.abschluss .label,.dunkel .tag{color:var(--gold-text) !important}
+.dunkel .tag{border-color:var(--gold-text) !important}
+.dunkel p,.abschluss .lead{color:#5e5754 !important}
+.zitat{color:var(--gold-text) !important}
+.ueber-logo{background:#fff;box-shadow:0 24px 60px rgba(120,90,60,.18)}
+.ueber-badge{background:#fff;color:var(--ink);border-color:var(--linie)}
+.ueber-badge small{color:var(--gold-text)}
+.ueber-fakten{border-top-color:var(--linie)}
+.ueber-fakten li{color:var(--grau)}
+.ueber-fakten strong{color:var(--gold-text)}
+.btn-hell{border-color:var(--gold);color:var(--ink);--fuell:var(--gold-text);--fuell-text:#fff}
+.btn-hell:hover{color:#fff}
+/* Hauptknöpfe gold statt anthrazit */
+.btn-primary{background-color:var(--gold-text) !important;border-color:var(--gold-text) !important;color:#fff !important;box-shadow:inset 0 0 0 3px var(--gold-text),inset 0 0 0 4px rgba(255,255,255,.5)}
+.btn-primary{--fuell:#6f551c}
+.btn-primary:hover{background-color:var(--gold-text) !important;border-color:#6f551c !important;box-shadow:inset 0 0 0 3px #6f551c,inset 0 0 0 4px rgba(255,255,255,.5),0 10px 24px rgba(120,90,60,.2)}
+/* Fußzeile hell */
+.site-footer{background:var(--puder-tief) !important;color:var(--grau) !important;border-top:1px solid var(--linie) !important}
+.site-footer .label{color:var(--gold-text) !important}
+.site-footer a,.site-footer .sprachwahl a{color:var(--ink) !important}
+.site-footer .sprachwahl a[aria-current]{color:var(--gold-text) !important}
+.footer-line{color:var(--grau) !important}
+.footer-bottom{color:var(--grau) !important;border-top-color:var(--linie) !important}
+.fuss-social a{border-color:var(--linie)}
+.fuss-social svg{color:var(--gold-text)}
+/* Handy-Menü hell */
+.menue{background:var(--creme) !important;color:var(--ink) !important;box-shadow:-20px 0 60px rgba(120,90,60,.15)}
+.menue-kopf{border-bottom-color:var(--linie)}
+.menue-kopf img{filter:none;opacity:1}
+.menue-zu{color:var(--gold-text)}
+.menue-liste > li{border-bottom-color:var(--linie-soft,rgba(184,145,63,.15))}
+.menue-liste > li > a{color:var(--ink) !important}
+.menue-liste a:hover,.menue-liste a[aria-current="page"]{color:var(--gold-text) !important}
+.menue-liste ul a{color:var(--grau) !important}
+.menue-schleier{background:rgba(253,249,246,.55)}
+/* V33 Kontrast: Fußzeile heller, Gold-Beschriftung auf Puder dunkler */
+:root{--puder-tief:#f8f0eb}
+.site-footer .label,.dunkel .label,.abschluss .label,.dunkel h2 em,.abschluss h2 em,.ueber-fakten strong,.ueber-badge small,.zitat{color:#765a1c !important}
+.footer-line,.footer-bottom,.site-footer{color:#5a5350 !important}
+.fuss-social a{display:grid !important;place-items:center;padding:0 !important;min-height:0}
+.btn-gold{background-color:#8a6a24 !important;border-color:#8a6a24 !important;color:#fff !important;--fuell:#6f551c;--fuell-text:#fff}
+.btn-gold:hover{border-color:#6f551c !important}
