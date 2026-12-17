@@ -65,7 +65,7 @@ if (form) {
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!valid()) return;
-    window.open('https://wa.me/4916095902220?text=' + encodeURIComponent(text()), '_blank', 'noopener');
+    window.open('https://wa.me/4917642800557?text=' + encodeURIComponent(text()), '_blank', 'noopener');
   });
   document.getElementById('per-mail').addEventListener('click', () => {
     if (!valid()) return;
@@ -341,7 +341,7 @@ document.querySelectorAll('[data-einwilligung-zuruecksetzen]').forEach(a => a.ad
       <div class="bu-karte-mehr" hidden>
         <p>${esc(l.text)}</p>
         ${l.varianten.length ? `<fieldset class="bu-varianten"><legend>Variante wählen</legend>${l.varianten.map((v, i) => `
-          <label class="bu-variante"><input type="radio" name="var-${l.id}" value="${i}"${i === 0 ? ' checked' : ''}><span>${esc(v.name)}</span><span class="muted">${v.anzeige || v.min} Minuten</span><span>${esc(v.preis)}</span></label>`).join('')}</fieldset>` : ''}
+          <label class="bu-variante"><input type="radio" name="var-${l.id}" value="${i}"${i === 0 ? ' checked' : ''}><span>${esc(v.name)}</span><span class="muted">${v.anzeige || v.min} Minuten${v.ersttermin ? ` · Ersttermin ${v.ersttermin} Minuten` : ''}</span><span>${esc(v.preis)}</span></label>`).join('')}</fieldset>` : ''}
         <button class="bu-entfernen" type="button">Aus Auswahl entfernen</button>
       </div>
     </div>`).join('')).join('');
@@ -466,7 +466,7 @@ document.querySelectorAll('[data-einwilligung-zuruecksetzen]').forEach(a => a.ad
   bu.querySelectorAll('[data-senden]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     const t = nachricht();
-    if (a.dataset.senden === 'whatsapp') window.open('https://wa.me/4916095902220?text=' + encodeURIComponent(t), '_blank', 'noopener');
+    if (a.dataset.senden === 'whatsapp') window.open('https://wa.me/4917642800557?text=' + encodeURIComponent(t), '_blank', 'noopener');
     else location.href = 'mailto:info@skinatelier.studio?subject=' + encodeURIComponent('Terminanfrage ' + datumLang(new Date(st.tag + 'T00:00')) + ', ' + st.zeit + ' Uhr') + '&body=' + encodeURIComponent(t);
   }));
 
