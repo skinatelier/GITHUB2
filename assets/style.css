@@ -1201,3 +1201,33 @@ main p a:not([class]):hover,main li a:not([class]):hover{color:var(--gold-text);
 .js-umschalter .umschalter-folge{margin-top:0}
 @media (max-width:420px){.umschalter{display:flex}.umschalter button{flex:1;padding:0 12px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.umschalter button{transition:none}}
+
+/* V36 Scroll-Aufbau Ablauf Powder Brows: ohne JS oder mit reduzierter Bewegung fertige Braue und Liste */
+.sb-scroll{margin-top:40px;--a1:1;--a2:1;--a3:1;--a4:1}
+.sb-buehne{display:grid;gap:clamp(16px,3vh,32px);grid-template-columns:1fr}
+@media (min-width:900px){.sb-buehne{grid-template-columns:1.25fr 1fr;align-items:center;gap:56px}}
+.sb-bild{width:100%;max-width:640px;justify-self:center}
+.sb-bild svg{width:100%;height:auto;overflow:visible}
+.sb-mass{stroke:var(--gold);stroke-width:.8;stroke-dasharray:3 4;opacity:calc(var(--a1) * (1 - var(--a4) * .85))}
+.sb-punkt{fill:var(--gold);opacity:var(--a1)}
+.sb-mass-text{font:500 9px var(--sans);letter-spacing:.12em;fill:var(--gold-text);opacity:calc(var(--a1) * (1 - var(--a4)))}
+.sb-linie{stroke:var(--gold);stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--a2))}
+.sb-puder{fill:url(#sb-puder);opacity:calc(.25 + var(--a4) * .75)}
+.sb-glanz{fill:url(#sb-glanz);opacity:calc(var(--a4) * .9)}
+.sb-texte{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.sb-schritt .label{margin:0 0 .4em}
+.sb-schritt h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 .35em}
+.sb-schritt p{font-size:17px;line-height:1.55;margin:0;max-width:34em}
+.sb-leiste{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .js .sb-scroll{height:400vh;margin-top:0}
+  .js .sb-buehne{position:sticky;top:0;height:100vh;height:100svh;align-content:center}
+  .js .sb-texte{gap:0}
+  .js .sb-schritt{grid-area:1/1;opacity:0;translate:0 14px;visibility:hidden;transition:opacity .5s var(--ease),translate .6s var(--ease),visibility 0s .6s}
+  .js .sb-schritt.an{opacity:1;translate:0 0;visibility:visible;transition-delay:0s}
+  .js .sb-leiste{display:flex;gap:10px;margin-top:24px}
+  .js .sb-leiste span{height:2px;flex:1;background:var(--linie-soft);position:relative;overflow:hidden}
+  .js .sb-leiste span::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+}
+/* V36: lange Dauer (z. B. Powder Brows mit Nachpigmentierung) bricht am Handy um statt seitlich zu schieben */
+@media (max-width:640px){.price-row{grid-template-columns:minmax(0,1fr)}.price-meta{white-space:normal;gap:12px}.price-val{white-space:nowrap}}

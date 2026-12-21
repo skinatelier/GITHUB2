@@ -530,3 +530,27 @@ document.querySelectorAll('[data-einwilligung-zuruecksetzen]').forEach(a => a.ad
   // #preise-pmu in der Adresse öffnet gleich Powder Brows
   zeige(tabs.find((t) => '#' + t.getAttribute('aria-controls') === location.hash) || tabs[0], false);
 })();
+
+// Scroll-Aufbau Ablauf Powder Brows: Scrollweg steuert Vermessen, Vorzeichnen, Pudern, Ergebnis (auch rückwärts)
+(() => {
+  const teil = document.querySelector('.sb-scroll');
+  if (!teil || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const b = teil.querySelector('.sb-buehne'), rect = teil.querySelector('.sb-pudern-rect');
+  const schritte = [...teil.querySelectorAll('.sb-schritt')], leiste = [...teil.querySelectorAll('.sb-leiste span')];
+  const ab = (p, a, e) => Math.min(1, Math.max(0, (p - a) / (e - a)));
+  let aktiv = -1, wartet = false;
+  function zeichnen() {
+    wartet = false;
+    const r = teil.getBoundingClientRect(), weg = r.height - innerHeight;
+    const p = weg > 0 ? Math.min(1, Math.max(0, -r.top / weg)) : 1;
+    // jede Phase belegt ein Viertel des Scrollwegs, mit kurzer Ruhe am Ende
+    const a = [ab(p, 0, .18), ab(p, .25, .45), ab(p, .5, .7), ab(p, .75, .92)];
+    a.forEach((w, i) => { teil.style.setProperty('--a' + (i + 1), w.toFixed(3)); leiste[i].style.setProperty('--f', w.toFixed(3)); });
+    rect.setAttribute('width', (440 * a[2]).toFixed(1));
+    const s = Math.min(3, Math.floor(p * 4 * 0.999));
+    if (s !== aktiv) { schritte.forEach((el, i) => el.classList.toggle('an', i === s)); aktiv = s; }
+  }
+  addEventListener('scroll', () => { if (!wartet) { wartet = true; requestAnimationFrame(zeichnen); } }, { passive: true });
+  addEventListener('resize', zeichnen);
+  zeichnen();
+})();
