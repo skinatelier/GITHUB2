@@ -1231,3 +1231,7 @@ main p a:not([class]):hover,main li a:not([class]):hover{color:var(--gold-text);
 }
 /* V36: lange Dauer (z. B. Powder Brows mit Nachpigmentierung) bricht am Handy um statt seitlich zu schieben */
 @media (max-width:640px){.price-row{grid-template-columns:minmax(0,1fr)}.price-meta{white-space:normal;gap:12px}.price-val{white-space:nowrap}}
+/* V37: Preiszeilen gleiten einzeln herein (wie Lite); ohne JavaScript oder mit „Bewegung reduzieren“ sofort sichtbar */
+.js .price-row{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease),background-color .2s}
+.js .price-row.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .price-row{opacity:1;transform:none;transition:none}}

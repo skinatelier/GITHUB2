@@ -1,10 +1,16 @@
 document.documentElement.classList.add('js');
 
-// Einblendungen einmalig beim Scrollen
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { threshold: .1, rootMargin: '0px 0px -40px 0px' }) : null;
-document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+// Einblendungen beim Scrollen, bei jedem Runterscrollen neu (Nico, 21.12.2026).
+// Zurückgesetzt wird nur, was unten aus dem Bild geht; was oben hinausgeht, bleibt sichtbar (kein Flackern).
+// Preiszeilen gleiten wie auf der Lite einzeln und nacheinander herein.
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  let n = 0;
+  es.forEach(e => {
+    if (e.isIntersecting) { e.target.style.transitionDelay = (n++ * 70) + 'ms'; e.target.classList.add('in'); }
+    else if (e.boundingClientRect.top > 0) { e.target.style.transitionDelay = '0ms'; e.target.classList.remove('in'); }
+  });
+}, { threshold: .1, rootMargin: '0px 0px -40px 0px' }) : null;
+document.querySelectorAll('.reveal, .price-row').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
 // Menü: Panel von rechts (wie Vorbild), schließt per ×, Schleier oder Esc
 const menue = document.getElementById('menue');
